@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Древо Севы Таракановского</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихо и тепло, как семейный архив; факты ровные, догадки явно отмечены
+   IDEA: родословная роспись — лист, где предки растут вправо поколениями
+   PICTURE: само древо — карточки людей, линии родства, пунктир у гипотез
+   COLOUR and TYPE: белый лист, хвойно-зелёный (ствол), янтарь — гипотезы; Golos Text
+   LAYOUT: шапка с легендой, затем во всю ширину прокручиваемое древо, внизу карточка-подробности */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#18211e,#e6ece9);--mut:light-dark(#5d6b66,#9aa9a3);--sp:light-dark(#1f5a47,#5fbf9a);--spf:light-dark(#e9f3ef,#16261f);--am:light-dark(#b7790a,#f0b440);--amf:light-dark(#fff6e3,#2a2112);--ln:light-dark(#9db5ab,#3d5a4f);--card:light-dark(#ffffff,#141d1a);--gr:light-dark(#c7cecb,#46524d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:24px max(5vw,16px) 12px;max-width:1240px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:62ch}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:0;padding:0;list-style:none}
+.leg li{display:flex;align-items:center;gap:8px}
+.sw{width:26px;height:16px;border-radius:5px;border:2px solid var(--sp);background:var(--card)}
+.sw.doc{background:var(--spf)}.sw.hyp{border:2px dashed var(--am);background:var(--amf)}.sw.unk{border:2px dashed var(--gr)}
+</style>
+<header class="top">
+  <h1>Родословная Севы: 12 поколений, 4 ветви, 31 человек</h1>
+  <p class="lead">Таракановы из Таракановки и Кабанска, кабанские Ремезовы — по папиной линии, иволгинские Козловы и бурятская ветвь с ламой — по бабушке. Пунктиром — версии, которые ещё не подтверждены. Нажми на человека, чтобы увидеть подробности и откуда это известно.</p>
+  <style>.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;padding:0;margin:0 0 14px;font-size:14px}.line li{display:flex;align-items:center;gap:6px}.line li+li::before{content:"→";color:var(--mut)}.line b{font-weight:600;padding:2px 8px;border-radius:8px;border:1.5px solid var(--sp);background:var(--spf)}.line b.f{background:var(--card)}.line b.h{border-style:dashed;border-color:var(--am);background:var(--amf)}.line b.u{border-style:dashed;border-color:var(--gr);background:transparent;color:var(--mut);font-weight:500}</style>
+  <p class="lead" style="margin-bottom:6px"><strong style="color:var(--ink)">12 поколений от кабанских Ремезовых до Севы</strong> — по документам до Фёдора (~1655). Открытых звена два (пунктир): Анастасия — дочь Виктора Ремезова, и родство Фёдора с Семёном Ульяновичем:</p>
+  <ul class="line">
+    <li><b class="h">род Семёна Ульяновича, Тобольск</b></li><li><b>Фёдор, ~1655</b></li><li><b>Филип, ~1683–1764</b></li><li><b>Тимофей, ~1721–1763</b></li><li><b>Гурий, ~1759–1827</b></li><li><b>Иван Гурьевич, ~1790</b></li><li><b class="h">Виктор, 1826</b></li><li><b>Анастасия, ~1845</b></li><li><b class="f">Николай Таракановский, 1870</b></li><li><b>Константин, 1918</b></li><li><b class="f">Аркадий, 1950</b></li><li><b class="f">папа, 1971?</b></li><li><b class="f">Сева</b></li>
+  </ul>
+  <ul class="leg">
+    <li><span class="sw doc"></span>подтверждено документом</li>
+    <li><span class="sw"></span>со слов семьи или по древу родни</li>
+    <li><span class="sw hyp"></span>гипотеза</li>
+    <li><span class="sw unk"></span>неизвестно</li>
+  </ul>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--gr)}
+.bar button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--gr);background:var(--card);color:var(--ink);font:600 16px "Golos Text",sans-serif;padding:0 12px;cursor:pointer}
+.bar button:focus-visible,.c:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.bar .z{color:var(--mut);font-size:14px;margin-left:4px}
+.wrap{overflow:auto;padding:20px max(5vw,16px) 140px;-webkit-overflow-scrolling:touch}
+.stage{width:max-content;transform-origin:0 0}
+.t{display:flex;align-items:center}
+.ps{display:flex;flex-direction:column}
+.ps>.t{position:relative;padding:5px 0 5px 26px}
+.ps>.t::before{content:"";position:absolute;left:0;top:50%;width:26px;border-top:2px solid var(--ln)}
+.ps>.t::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--ln)}
+.ps>.t:first-child::after{top:50%}.ps>.t:last-child::after{bottom:50%}
+.ps>.t:only-child::after{display:none}
+.ps>.t.h::before{border-top-style:dashed;border-color:var(--am)}
+.c{position:relative;width:210px;padding:9px 11px;border-radius:12px;border:2px solid var(--sp);background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit;margin-right:26px}
+.c.end{margin-right:0}
+.c:not(.end)::after{content:"";position:absolute;right:-28px;top:50%;width:26px;border-top:2px solid var(--ln)}
+.c.doc{background:var(--spf)}
+.c.hyp{border-style:dashed;border-color:var(--am);background:var(--amf)}
+.c.unk{border-style:dashed;border-color:var(--gr);color:var(--mut)}
+.c.me{border-width:3px;background:var(--sp);color:#fff}
+.c .n{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.c .d{display:block;font-size:13px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c.me .d{color:#d8efe6}
+.c .tag{display:inline-block;margin-top:5px;font-size:12px;font-weight:600;color:var(--am);border:1px solid currentColor;border-radius:99px;padding:0 7px}
+.c .ok{position:absolute;top:6px;right:8px;color:var(--sp);font-weight:700;font-size:14px}
+.c .sb{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;padding-top:6px;border-top:1px dotted var(--gr)}
+.c .sb>i{font-style:normal;font-size:12px;color:var(--mut);width:100%}
+.c .s{font-size:12.5px;line-height:1.2;padding:3px 7px;border-radius:7px;border:1.5px solid var(--sp);background:var(--bg)}
+.c .s.hyp{border-style:dashed;border-color:var(--am);background:var(--amf)}
+.c .s.doc{background:var(--spf)}
+.c .s.on{outline:2px solid var(--am)}
+.c.me .s{color:var(--ink)}
+.c.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--am) 45%,transparent)}
+</style>
+<nav class="bar" aria-label="Масштаб">
+  <button id="zo" aria-label="Уменьшить">−</button>
+  <button id="zi" aria-label="Увеличить">+</button>
+  <button id="zf">Вписать</button>
+  <span class="z" id="zl">100%</span>
+</nav>
+<main class="wrap" id="wrap"><div class="stage" id="stage"></div></main>
+
+<style>
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:62vh;overflow:auto;background:var(--card);border-top:3px solid var(--sp);box-shadow:0 -8px 30px rgb(0 0 0/.18);padding:16px max(5vw,16px) 22px;transform:translateY(105%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.sheet h2{font-size:22px;line-height:1.15;margin:0 44px 4px 0}
+.sheet .st{font-size:13px;font-weight:600;margin:0 0 10px}
+.sheet .st.hyp{color:var(--am)}.sheet .st.doc,.sheet .st.fam{color:var(--sp)}.sheet .st.unk{color:var(--mut)}
+.sheet ul{margin:6px 0 0;padding-left:20px}.sheet li{margin:4px 0;max-width:70ch}
+.sheet h3{font-size:15px;margin:14px 0 2px;color:var(--mut);font-weight:600}
+.sheet .x{position:absolute;top:10px;right:max(5vw,12px);width:44px;height:44px;border-radius:50%;border:1px solid var(--gr);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.foot{padding:0 max(5vw,16px) 30px;color:var(--mut);font-size:14px;max-width:80ch}
+</style>
+<p class="foot">Даты и места — из рассказа Севы и архивов: «Память народа» и Книга памяти Бурятии, метрические книги Кабанской Христорождественской церкви (ГАИО, ф. 50, через Яндекс Архив), древо родственницы на Familio. Таракановка упоминается с 1740 года; по преданию её основали крестьяне Таракановы на землях Селенгинского Троицкого монастыря. Подробный журнал поиска — в файле research-state.md.</p>
+<aside class="sheet" id="sheet" aria-live="polite"><button class="x" id="x" aria-label="Закрыть">×</button><div id="sb"></div></aside>
+
+<script>
+{
+const P=(o)=>o;
+const U=(n,why)=>({n:n||"Неизвестно",s:"unk",i:why?[why]:[]});
+const GAIO="ГАИО, ф. 50, оп. 2, д. 57 (Кабанская церковь, 1860-е)";
+const tree=P({n:"Сева (Всеволод) Таракановский",d:"Сева",s:"me",i:["Для него и составляется родословная."],q:["Чей он сын — Алексея или Константина Аркадьевича."],p:[
+ {n:"Алексей или Константин Аркадьевич",d:"папа — уточнить",s:"fam",i:["Сева — сын одного из братьев; кого именно, пока не уточнено.","Алексей Аркадьевич — 1971, с. Кабанск.","Константин Аркадьевич — с. Кабанск, г. Улан-Удэ, год не назван."],q:["Кто из братьев — папа Севы, и год рождения Константина."],sb:[{n:"Алёна Аркадьевна Огаркова",s:"fam",i:["Урождённая Таракановская, 31.08.1975, Кабанск."]}],p:[
+  {n:"Аркадий Константинович Таракановский",d:"17.11.1950, с. Кабанск",s:"fam",i:["Дед Севы. Родился 17.11.1950 в с. Кабанск.","Сева подтвердил: отец Аркадия был лётчиком — это Константин Николаевич."],p:[
+   {n:"Константин Николаевич Таракановский",d:"14.12.1918 – 1996, Кабанск",s:"doc",i:["«Память народа» (Дорога памяти): род. 14.12.1918, с. Кабанск. Пилот, старшина, 559-я отдельная армейская авиаэскадрилья связи. Орден Отечественной войны II степени. На карточке — его фото.","Книга памяти Бурятии, Кабанский р-н, с. 124: «1918 г. р. Умер в 1996 г. в с. Кабанск».","По древу родни на Familio — младший из пятерых детей Николая Герасимовича и Матрёны Власовой.","В «Бессмертном полку» его пока нет — можно записать."],sb:[{n:"Владимир, 1901–1980",s:"fam",i:["Кабанск. По древу родни на Familio."]},{n:"Наталья Рыжкова, 1905–1962",s:"fam",i:["28.08.1905 – 28.04.1962. Муж — Семён Михайлович Рыжков. Дочери: Дина Семёновна Новолодская (1930), Лидия Семёновна Михалева (1933) и ещё двое.","Её потомок — Татьяна Ивановна Викторова (Новолодская), автор древа на Familio."]},{n:"Иосиф, 1907–1987",s:"fam",i:["Кабанск. По древу родни на Familio."]},{n:"Надежда Рыкова, 1914–1994",s:"fam",i:["Умерла в Шигаево. Муж — Иван Рыков."]}],p:[
+    {n:"Николай Герасимович Таракановский",d:"1870 – 1943, Кабанск",s:"fam",i:["По древу родни на Familio: род. 1870, ум. 1943, Кабанск. Отец — Герасим Ильич.","Скорее всего родился в Таракановке: в 1868 г. семья Герасима записана «Таракановского селения»."],q:["Метрика о рождении 1870 г. — в сети не выложена, только архив."],sb:[{n:"Иван Герасимович, 1868",s:"doc",i:["Метрическая книга Кабанской церкви, 1868, рождение № 37: 14 ноября 1868 родился и крещён Иоанн у «Таракановского селения крестьянина Герасима Ильина Таракановского и законной жены его Анастасии Викторовой» ("+GAIO+", скан 20)."]}],p:[
+     {n:"Герасим Ильич Таракановский",d:"не позже ~1840 · Таракановка",s:"doc",i:["1862 — поручитель по невесте на свадьбе в Кабанской церкви: уже взрослый ("+GAIO+", скан 29).","1868 — отец Ивана и дважды крёстный (сканы 9, 15, 20).","В бумагах пишется «Таракановский», «Тараканов», «Таракаловский»."],p:[
+      {n:"Илья Таракановский",d:"по отчеству сына",s:"doc",i:["Имя знаем из отчества: «Герасим Ильин Таракановский».","В книгах 1802–1840 его рождение пока не найдено: старые сканы распознаны не полностью."],p:[
+        {n:"Алексей Таракановский (Тараканов)",d:"«ильинский крестьянин», ум. до ~1820",s:"hyp",i:["1811 — его дочь Агафья выходит за Кондрата Стрекаловского; позже — «умершего ильинского крестьянина Алексея Таракановского дочь Ксения»; в 1830-х — «Таракановской крестьянин Алексей Тараканов», дочь Мария выходит замуж (ГАИО, ф. 50, оп. 6, д. 16, сканы 121, 181–182, 308)."],h:["Отец или дед Ильи. Других взрослых Таракановских в книгах 1811–1830-х не найдено."],p:[
+          {n:"Таракановы — основатели Таракановки",d:"начало XVIII века",s:"hyp",i:["Таракановская деревня упоминается в 1740 г. в «Ведомости Селенгинского дистрикта о земельных делах»; по преданию основана в начале XVIII в. крестьянами Таракановыми на вотчинных землях Селенгинского Троицкого монастыря.","Поэтому в книгах начала XIX в. соседи — «Троицкие экономические крестьяне».","Самые ранние Таракановские в документах: ильинские посадские Фёдор и Григорий (умерли после 1722 г.), Антон и Степан (переведены в Иркутск и Селенгинск) — РГАДА д. 3068; в 1763 г. — Максим и Прокопий (Ильинский острог), казак Алексей (Селенгинск), «Таракановская деревня» — д. 3070."],h:["Все Таракановские Забайкалья (Таракановка, Мостовка, Тамир, казачья Менза) — от одного корня. Проверить: Y-ДНК мужчины из линии Севы и мензинского Таракановского; ревизии 1744–1782."],p:[]}]}]},
+      U("Мать Герасима")]},
+     {n:"Анастасия Викторовна",d:"урождённая Ремезова?",s:"doc",i:["1868 — «законная жена его Анастасия Викторова», мать Ивана и, вероятно, Николая ("+GAIO+", скан 20)."],h:["Урождённая Ремезова: дочь Виктора Ивановича Ремезова (1826) и сестра «девицы Анны Викторовой Ремизовой». По возрасту сходится."],q:["Подтвердит запись о браке Герасима и Анастасии (~1862–1867) — только в архиве."],sb:[{n:"Анна Викторовна Ремизова",s:"hyp",i:["«Кабанского села крестьянская дочь девица Анна Викторова Ремизова» — крёстная в 1862 и 1868 ("+GAIO+", сканы 50 и 12). Сестра Анастасии — если верна версия про Ремезовых."]}],p:[
+      {n:"Виктор Иванович Ремезов",d:"ноябрь 1826, Кабанск",s:"hyp",i:["Ноябрь 1826: «Кабанского крестьянина Ивана Ремезова родился сын Виктор» (ГАИО, ф. 50, оп. 6, д. 16, скан 127)."],h:["Отец Анастасии Викторовны."],p:[
+        {n:"Иван Гурьевич Ремезов",d:"~1790-е · женат в 1816",s:"doc",i:["1816 — «венчан кабанской крестьянин Иван Гурьев Ремезов умершего кударинского крестьянина Семена Фролова с дочерью девицей Агафией первым браком» (ГАИО, ф. 50, оп. 6, д. 16, скан 95).","Дети в книгах 1816–1840: Илья, Филипп, Григорий, Виктор (1826), Иоанн; жена везде — Агафья Семёновна."],sb:[{n:"Анисим (Онисим) Гурьевич",s:"doc",i:["Брат Ивана, женат на дочери Матвея Быкова; дети в 1820–30-х. В 1868 — «Онисим Гурьянов Ремизов», отец невесты."]}],p:[
+          {n:"Гурий Тимофеевич Ремезов",d:"~1759 – апрель 1827, Кабанск",s:"doc",i:["Вероятно 1827, апрель: «Кабанской крестьянин Гурий Тимофеев Ремезов, 68» лет, умер «нутренней» болезнью (д. 16, скан 170; книга 1827 г. начинается на скане 166). Значит, родился около 1759 г.","Отец Анисима и Ивана Гурьевичей; в начале 1800-х у него рождаются и умирают дети (сканы 27, 31, 40)."],p:[
+            {n:"Тимофей Филиппович Ремезов",d:"~1721 – 1763, Кабанский острог",s:"doc",i:["1723 — «Тимофей двух лет» в сказке отца Филипа Ремезова (1-я ревизия, РГАДА д. 1064).","Найден в 3-й ревизии 1763 г. (РГАДА ф. 350 оп. 2 д. 3070, Кабанский острог, посадские, л. 489об–490): «сын Тимофей 24, умре после подачи скаски в 763м году» — 24 года ему было на прошлой ревизии (1745).","Жена — Улита Иванова дочь; дети: Харитон 14, Гурий 4, Иван 3, Иван же 2 мес. (л. 490об). Гурий 4-х лет в 1763 г. = наш Гурий Тимофеевич ~1759–1827."],h:["Братья — Ларион (~1713), «бежал в 750м году», и Пётр (~1720, есть только в 1723 г.)."],p:[
+              {n:"Филип Фёдорович Ремезов",d:"~1683 – март 1764, кабанский посадский",s:"doc",i:["Та же ревизия 1763 г.: «Филип Федоров сын Ремезов 62, умре после подачи скаски в 764м году в марте». Жена — Ирина Фролова дочь, 65 лет.","1-я ревизия (РГАДА ф. 350 оп. 2 д. 1064, сказка № 34, скан 45): «Кабанского посацкой человек Филип Ремезов… написан в прошлом 723 году сорока лет, при нем… Ларион десяти лет, Петр трех лет, Тимофей двух лет». Сыновья в 1723 г.: Ларион (~1713), Пётр (~1720), Тимофей (~1721). Неграмотен — за него расписались.","Дети: Ларион, Тимофей, дочери — Анна (вышла за Дениса из Дубининской д.), Марья (за Андрея Уварова), Гликерия (за Еремея Сумкина, Темлюй). В Кабанске тогда же жили посадский Иван Ремезов и крестьянин Игнатий Ремезов — видимо, родня."],p:[
+                {n:"Фёдор Ремезов",d:"~1650–1665 · по отчеству сына",s:"doc",i:["Имя известно только из отчества «Филип Федоров сын». Значит, Ремезовы сидели в Кабанском остроге уже в первые годы XVIII в. — то есть почти с основания острога.","В «Книге выбывших после I ревизии» (РГАДА ф. 350 оп. 2 д. 3068, ≈л. 31об) среди кабанских посадских: «Илья Ремезов — взят в рекруты». Вероятно, брат Филипа или другой сын Фёдора."],h:["У Семёна Ульяновича сына Фёдора нет (сыновья: Леонтий 1677, Семён, Иван, Пётр). Поэтому Фёдор — не потомок картографа, а его ровесник или родственник по боковой линии (например, по дяде или брату), либо однофамилец."],p:[
+                  {n:"Семён Ульянович Ремезов",d:"ок. 1642 – после 1720, Тобольск",s:"hyp",i:["Тобольский сын боярский, картограф и первый историк Сибири, составитель трёх атласов Сибири.","Отец — Ульян Моисеевич Ремезов, стрелецкий сотник; дед — Моисей Ремезов."],h:["Семейное предание Севы: «главный предок — Семён Ульянович». Ревизия 1763 г. показала: кабанская линия идёт Фёдор → Филип → Тимофей → Гурий, и прямым потомком Семёна Фёдор быть не может по возрасту и именам сыновей. Вероятнее, Семён — родня по общему корню (Ульян/Моисей Ремезовы), а предание сжало это в «главного предка». Проверить можно по 1-й ревизии (1719) и переписным книгам Селенгинского уезда."],p:[]}]}]}]},
+            U("Мать Гурия")]}]},
+          {n:"Агафья Семёновна Фролова",d:"дочь кударинского крестьянина",s:"doc",i:["Жена Ивана Гурьевича с 1816 г.; дочь умершего кударинского крестьянина Семёна Фролова (д. 16, скан 95). Мать Виктора (1826)."],p:[]}]},
+      U("Мать Анастасии")]}
+    ]},
+    {n:"Матрёна Власова",d:"ум. 1920, Кабанск",s:"fam",i:["Жена Николая Герасимовича. По древу родни на Familio умерла в 1920 г. в Кабанске."],q:["Откуда родом и кто её родители — даст запись о браке (~1899–1900)."],p:[]}
+   ]},
+   U("Мама Аркадия","Жена Константина Николаевича — имя не названо.")
+  ]},
+  {n:"Светлана Ефтеевна Козлова",d:"22.05.1952, Кабанск / Иволгинск",s:"fam",i:["Бабушка Севы, в замужестве Таракановская.","Отчество «Ефтеевна» — от редкого имени Евтей / Ефтей."],q:["Как звали её маму полностью, и кем ей приходился лама."],sb:[{n:"Людмила Ефтеевна Демина",s:"fam",i:["Сестра Светланы, урождённая Козлова."]},{n:"брат Козлов",s:"fam",i:["Брат Светланы и Людмилы, имя не названо."]}],p:[
+   {n:"Ефтей Козлов",d:"Иволгинск",s:"fam",i:["Козловы — из Иволгинска.","В «Памяти народа» Козловых Евтеев/Ефтеев из Бурятии нет — видимо, не воевал."],p:[]},
+   {n:"Анна",d:"бурятская фамилия ?",s:"fam",i:["Мама Светланы, бурятка. Фамилию Сева не помнит."],q:["Девичья фамилия и отчество Анны — у Светланы Ефтеевны или в её свидетельстве о рождении 1952 г."],p:[
+     {n:"Буддийский лама",d:"имя неизвестно",s:"hyp",i:["Семейное предание: по линии бабушки был буддийский лама, «скорее дед» Светланы."],h:["Отец Анны — тогда её отчество и есть его имя. С именем искать в базах репрессированных лам Бурятии и архивах дацанов."],p:[]},
+     U("Мать Анны")]}
+  ]}
+ ]},
+ U("Мама Севы","Пока не названа.")
+]});
+
+const ST={me:"",doc:"Подтверждено документом",fam:"Со слов семьи или по древу родни",hyp:"Гипотеза",unk:"Неизвестно"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all=[];
+function node(o){
+  const id=all.push(o)-1, kids=o.p||[];
+  const tag=o.h&&o.h.length?`<span class="tag">${o.h.length===1?"есть версия":"версий: "+o.h.length}</span>`:"";
+  const sbl=(o.sb||[]).map(x=>{const j=all.push(x)-1;return `<span class="s ${x.s}" data-s="${j}">${esc(x.n)}</span>`}).join("");
+  const sbh=sbl?`<span class="sb"><i>${o.sb.length>1?"братья и сёстры":"брат или сестра"}${o.sb.some(x=>x.s==="hyp")?" (версии)":""}</i>${sbl}</span>`:"";
+  const card=`<button class="c ${o.s}${kids.length?"":" end"}" data-i="${id}">${o.s==="doc"?'<span class="ok" aria-hidden="true">✓</span>':""}<span class="n">${esc(o.n)}</span>${o.d?`<span class="d">${esc(o.d)}</span>`:""}${tag}${sbh}</button>`;
+  const ps=kids.length?`<div class="ps">${kids.map(k=>`<div class="t${k.s==="hyp"?" h":""}">${node(k)}</div>`).join("")}</div>`:"";
+  return `<div class="t">${card}${ps}</div>`;
+}
+const stage=document.getElementById("stage"), wrap=document.getElementById("wrap");
+stage.innerHTML=node(tree);
+
+const sheet=document.getElementById("sheet"), sb=document.getElementById("sb");
+let sel=null;
+const list=(t,a)=>a&&a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+stage.addEventListener("click",e=>{
+  const b=e.target.closest(".c"); if(!b)return;
+  const sp=e.target.closest(".s");
+  const o=all[+(sp?sp.dataset.s:b.dataset.i)];
+  document.querySelectorAll(".s.on").forEach(x=>x.classList.remove("on")); if(sp)sp.classList.add("on");
+  if(sel)sel.classList.remove("sel"); sel=b; b.classList.add("sel");
+  sb.innerHTML=`<h2>${esc(o.n)}</h2><p class="st ${o.s}">${o.d?esc(o.d)+" · ":""}${ST[o.s]||"Главный герой"}</p>${list("Что известно",o.i)}${list("Версии",o.h)}${list("Спросить у семьи / проверить",o.q)}`;
+  sheet.classList.add("on");
+});
+document.getElementById("x").addEventListener("click",()=>{sheet.classList.remove("on");if(sel)sel.classList.remove("sel")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("x").click()});
+
+let z=1;
+const zl=document.getElementById("zl");
+function setZ(v){z=Math.max(.3,Math.min(1.6,v));stage.style.transform=`scale(${z})`;stage.style.marginBottom=`${(z-1)*stage.scrollHeight}px`;stage.style.marginRight=`${(z-1)*stage.scrollWidth}px`;zl.textContent=Math.round(z*100)+"%"}
+document.getElementById("zi").addEventListener("click",()=>setZ(z+.15));
+document.getElementById("zo").addEventListener("click",()=>setZ(z-.15));
+document.getElementById("zf").addEventListener("click",()=>{const w=wrap.clientWidth-32;setZ(w/stage.scrollWidth);wrap.scrollTo({left:0,top:0})});
+if(wrap.clientWidth<stage.scrollWidth*.75){setZ(Math.max(.55,(wrap.clientWidth-32)/stage.scrollWidth))}
+}
+</script>
+</body>
+</html>
